@@ -3,262 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chaitanya Jewellers - Ratlam</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Chaitanya Jewellers</title>
     <style>
-        :root {
-            --primary-gold: #D4AF37;
-            --dark-bg: #111111;
-            --card-bg: #1A1A1A;
-            --text-light: #FFFFFF;
-            --text-muted: #CCCCCC;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-            padding-bottom: 60px;
-        }
-
-        header {
+            font-family: 'Arial', sans-serif;
+            background-color: #fcf8f2;
+            color: #333;
             text-align: center;
-            padding: 35px 20px;
-            background: #141414;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 50px 20px;
+            margin: 0;
         }
-
-        header h1 {
-            font-family: 'Cinzel', serif;
-            color: var(--primary-gold);
-            font-size: 2.4rem;
-            letter-spacing: 2px;
+        .container {
+            max-width: 600px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            border-top: 5px solid #d4af37;
         }
-
-        header .location {
-            font-size: 0.85rem;
-            color: var(--primary-gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 2px;
-            font-weight: 600;
+        h1 {
+            color: #d4af37;
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
         }
-
-        header .address {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 5px;
-            font-style: italic;
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
         }
-
-        .admin-toggle-btn {
-            background: none;
-            border: 1px dashed var(--primary-gold);
-            color: var(--primary-gold);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin-top: 15px;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            transition: all 0.3s;
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
         }
-
-        .admin-toggle-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        /* Upload Panel Form */
-        .upload-section {
-            display: none;
-            max-width: 450px;
-            margin: 20px auto;
-            background: #1C1C1C;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid var(--primary-gold);
-        }
-
-        .upload-section h3 { margin-bottom: 15px; color: var(--primary-gold); text-align: center; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
-        
-        .form-group input {
-            width: 100%; padding: 10px; background: #2b2b2b; border: 1px solid #444; color: #fff; border-radius: 4px; font-family: 'Poppins', sans-serif;
-        }
-        
-        .submit-btn {
-            width: 100%; padding: 12px; background: var(--primary-gold); color: #000; 
-            border: none; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 10px; font-family: 'Poppins', sans-serif;
-        }
-
-        /* Product Showroom Grid */
-        .product-container {
-            max-width: 1200px; margin: 30px auto; padding: 0 20px;
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-            gap: 25px;
-        }
-
-        .product-card {
-            background-color: var(--card-bg); border-radius: 12px; overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05); position: relative;
-        }
-
-        .product-image-wrapper { position: relative; width: 100%; padding-top: 100%; background: #222; }
-        .product-image-wrapper img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-
-        .product-info { padding: 20px; text-align: center; }
-        .product-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
-        .product-id { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px; }
-
         .whatsapp-btn {
-            display: flex; align-items: center; justify-content: center; background-color: #25D366;
-            color: #FFF; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
-            transition: background 0.3s;
+            display: inline-block;
+            width: 80%;
+            max-width: 300px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
         }
-
-        .whatsapp-btn:hover { background-color: #128C7E; }
-
-        .delete-btn {
-            position: absolute; top: 10px; right: 10px; background: rgba(220, 53, 69, 0.9);
-            color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;
-            display: none; z-index: 10;
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
         }
-
-        footer { text-align: center; padding: 30px; font-size: 0.8rem; color: var(--text-muted); margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>CHAITANYA JEWELLERS</h1>
-        <div class="location">Ratlam</div>
-        <div class="address">📍 31/21, Dhanji Bhai Ka Nohra, Ratlam (M.P.)</div>
-        <button class="admin-toggle-btn" onclick="toggleAdminPanel()"⚙️ Shop Owner Upload Panel</button>
-    </header>
-
-    <div class="upload-section" id="adminPanel">
-        <h3>✨ Upload Jewelry Design</h3>
-        <div class="form-group">
-            <label>Select Photo from Gallery:</label>
-            <input type="file" id="jewelryImage" accept="image/*">
+    <div class="container">
+        <h1>Chaitanya Jewellers</h1>
+        <p>Welcome to Chaitanya Jewellers. We offer the finest collection of gold, silver, and diamond jewelry crafted with trust and elegance.</p>
+        
+        <h3>Connect with us on WhatsApp:</h3>
+        <div class="btn-container">
+            <!-- First WhatsApp Button -->
+            <a href="https://wa.me/919425355145" target="_blank" class="whatsapp-btn">
+                🟢 Contact Number 1
+            </a>
+            
+            <!-- Second WhatsApp Button -->
+            <a href="https://wa.me/917746055145" target="_blank" class="whatsapp-btn">
+                🟢 Contact Number 2
+            </a>
         </div>
-        <div class="form-group">
-            <label>Item Name (e.g., Bridal Gold Necklace):</label>
-            <input type="text" id="jewelryTitle" placeholder="Enter name">
-        </div>
-        <div class="form-group">
-            <label>Design Code / SKU (e.g., CJ-GOLD-001):</label>
-            <input type="text" id="jewelryId" placeholder="Enter custom design code">
-        </div>
-        <button class="submit-btn" onclick="addNewProduct()">🚀 Post to Showroom</button>
     </div>
 
-    <main class="product-container" id="catalogueGrid">
-        </main>
-
-    <footer>
-        <p><strong>Chaitanya Jewellers</strong><br>31/21, Dhanji Bhai Ka Nohra, Ratlam</p>
-        <p style="margin-top: 10px; font-size: 0.75rem; color: #666;">© 2026 All Rights Reserved.</p>
-    </footer>
-
-    <script>
-        // REPLACE WITH YOUR ACTUAL 10-DIGIT MOBILE NUMBER (Keep 91 at the front)
-        const MY_WHATSAPP_NUMBER = "919999999999"; 
-
-        window.onload = function() {
-            displayProducts();
-        };
-
-        function toggleAdminPanel() {
-            const panel = document.getElementById('adminPanel');
-            const deleteButtons = document.querySelectorAll('.delete-btn');
-            const isVisible = panel.style.display === 'block';
-            
-            panel.style.display = isVisible ? 'none' : 'block';
-            deleteButtons.forEach(btn => btn.style.display = isVisible ? 'none' : 'block');
-        }
-
-        function addNewProduct() {
-            const fileInput = document.getElementById('jewelryImage');
-            const titleInput = document.getElementById('jewelryTitle').value.trim();
-            const idInput = document.getElementById('jewelryId').value.trim();
-
-            if (!fileInput.files[0] || !titleInput || !idInput) {
-                alert("Please fill in all details and choose a jewelry photo!");
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const base64Image = e.target.result;
-
-                const newProduct = {
-                    id: idInput,
-                    title: titleInput,
-                    image: base64Image
-                };
-
-                let products = JSON.parse(localStorage.getItem('jewel_store_items')) || [];
-                products.push(newProduct);
-                localStorage.setItem('jewel_store_items', JSON.stringify(products));
-
-                document.getElementById('jewelryTitle').value = '';
-                document.getElementById('jewelryId').value = '';
-                fileInput.value = '';
-
-                displayProducts();
-                alert("Item successfully uploaded to your gallery!");
-            };
-            
-            reader.readAsDataURL(fileInput.files[0]);
-        }
-
-        function displayProducts() {
-            const grid = document.getElementById('catalogueGrid');
-            grid.innerHTML = '';
-            
-            let products = JSON.parse(localStorage.getItem('jewel_store_items')) || [];
-
-            if(products.length === 0) {
-                grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color:var(--text-muted); padding:50px;">Your showroom is currently empty. Click 'Shop Owner Upload Panel' above to upload photos from your phone gallery!</p>`;
-                return;
-            }
-
-            products.forEach((product, index) => {
-                const textMessage = `Hi Chaitanya Jewellers, I am interested in checking the price for "${product.title}" (Design Code: ${product.id}). Please share the current market rate.`;
-                const encodedMessage = encodeURIComponent(textMessage);
-                
-                const cardHTML = `
-                    <div class="product-card">
-                        <button class="delete-btn" onclick="deleteProduct(${index})">❌ Remove</button>
-                        <div class="product-image-wrapper">
-                            <img src="${product.image}" alt="${product.title}">
-                        </div>
-                        <div class="product-info">
-                            <div class="product-title">${product.title}</div>
-                            <div class="product-id">Design Code: ${product.id}</div>
-                            <a href="https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodedMessage}" target="_blank" class="whatsapp-btn">
-                                💬 Ask Rate on WhatsApp
-                            </a>
-                        </div>
-                    </div>
-                `;
-                grid.innerHTML += cardHTML;
-            });
-        }
-
-        function deleteProduct(index) {
-            if(confirm("Do you want to remove this design from your digital display?")) {
-                let products = JSON.parse(localStorage.getItem('jewel_store_items')) || [];
-                products.splice(index, 1);
-                localStorage.setItem('jewel_store_items', JSON.stringify(products));
-                displayProducts();
-            }
-        }
-    </script>
 </body>
 </html>
